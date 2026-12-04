@@ -7,9 +7,11 @@
 | Linux | The full suite (one shared runtime) | `/opt/use-or-lose/releases/<version>/` with `current` pointing at the active release; command links in `/usr/local/bin` |
 | Windows | Installed apps | `C:\Program Files\UseOrLose` |
 
-Linux upgrades keep earlier releases beneath `/opt/use-or-lose/releases/`; only
-the `current` link switches. A pre-rename install (product name FedLeave) used
-`/opt/fedleave`; upgrades from it are migrated automatically by the installer.
+Linux upgrades keep earlier releases beneath `/opt/use-or-lose/releases/`, and
+the `current` link selects the active release. FedLeave was renamed to
+**Use or Lose**. If you upgrade from a Linux installation under `/opt/fedleave`,
+the installer places the new release under `/opt/use-or-lose` and updates the
+command links it manages. This upgrades the programs, not your user data.
 
 ## User data
 
@@ -18,8 +20,12 @@ the `current` link switches. A pre-rename install (product name FedLeave) used
 | Linux | `$XDG_DATA_HOME/use-or-lose`, otherwise `~/.local/share/use-or-lose` |
 | Windows | `%LOCALAPPDATA%\use-or-lose` |
 
-A pre-rename installation kept the same data under `…/fedleave`; the new build
-does not read that directory — copy it over if you still need it.
+On the first CLI command or desktop GUI session that uses the default data
+directory, the new build looks for the old `fedleave` directory alongside
+`use-or-lose`. It moves the old data automatically only when the move can be
+done safely. If the move is blocked (as it currently is on Linux and Windows)
+or fails, Use or Lose warns you and leaves the old directory intact. It uses the
+new location only if it is safe to open.
 
 ### Files in the data directory
 
@@ -30,7 +36,7 @@ does not read that directory — copy it over if you still need it.
 | `holiday_cache/federal_holidays_<year>.json` | The downloaded federal holiday calendar |
 | `backups/` | A backup of each ledger written before every modification |
 | `reports/` | Your exported month reports and PDFs |
-| `.useorlose.lock` | The local datastore lock (transient) |
+| `.useorlose.lock` | The local datastore lock file; do not delete it |
 
 ## Android (in development)
 

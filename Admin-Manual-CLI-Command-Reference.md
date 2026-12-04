@@ -740,7 +740,7 @@ Commands and common options:
 			--restored-annual-start 0.0
 			--holiday-source python_holidays
 			--holiday-ics-url https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/holidays.ics
-			--data-dir ~/.local/share/use-or-lose
+			--data-dir (platform default; see Global notes)
 
 		Notes:
 			- If `config.json`, a leave-year file, or the holiday cache already exists, `init` preserves the existing file and creates any missing ones.
@@ -760,7 +760,7 @@ Commands and common options:
 		Defaults:
 			--status planned
 			--source manual
-			--data-dir ~/.local/share/use-or-lose
+			--data-dir (platform default; see Global notes)
 
 		Notes:
 			- `--year` is optional; if omitted, the leave year is inferred from the transaction date using each leave-year file's `leave_year_start` and `leave_year_end`.
@@ -1010,7 +1010,10 @@ activity
 Global notes:
 
 	Data directory:
-	Default: `~/.local/share/fedleave` on Linux/macOS, or `%LOCALAPPDATA%\\fedleave` on Windows.
+		- Linux: `~/.local/share/use-or-lose`, or `$XDG_DATA_HOME/use-or-lose` if `XDG_DATA_HOME` is non-empty.
+		  macOS follows the same resolver rules; there is no macOS-specific location.
+		- Windows: `%LOCALAPPDATA%\use-or-lose`. If `LOCALAPPDATA` is unset or empty, the CLI uses
+		  `%XDG_DATA_HOME%\use-or-lose` if `XDG_DATA_HOME` is non-empty, otherwise `~\AppData\Local\use-or-lose`.
 		- The application creates timestamped backups of JSON files before modifying them.
 		- All writes are atomic using temporary file replacement.
 

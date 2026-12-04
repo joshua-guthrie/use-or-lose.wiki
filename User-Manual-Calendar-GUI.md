@@ -133,7 +133,7 @@ After installing NSIS, compile the Windows installer from `cmd.exe`:
 for /f %V in ('python installer\package.py version') do set VERSION=%V
 for /f %V in ('python installer\package.py numeric-version') do set NUMERIC_VERSION=%V
 mkdir artifacts
-makensis /DVERSION=%VERSION% /DNUMERIC_VERSION=%NUMERIC_VERSION% /DSOURCE_DIR=%CD%\dist\use-or-lose-Windows /DOUTPUT_DIR=%CD%\artifacts installer\windows\Use or Lose.nsi
+makensis /DVERSION=%VERSION% /DNUMERIC_VERSION=%NUMERIC_VERSION% /DSOURCE_DIR=%CD%\dist\use-or-lose-Windows /DOUTPUT_DIR=%CD%\artifacts installer\windows\UseOrLose.nsi
 python installer\package.py checksum artifacts\UseOrLose-Setup-%VERSION%-Windows-x64.exe
 ```
 

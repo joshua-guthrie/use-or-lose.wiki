@@ -67,7 +67,7 @@ Windows:
 {
   "mcpServers": {
     "use-or-lose-mcp": {
-      "command": "C:\\Program Files\\Use or Lose\\use-or-lose-mcp.exe",
+      "command": "C:\\Program Files\\UseOrLose\\use-or-lose-mcp.exe",
       "args": []
     }
   }
@@ -389,10 +389,10 @@ Node runtime installed, run:
 
 ```bash
 npx -y @modelcontextprotocol/inspector@2.12.0 --cli \
-  --config client.json --server use-or-lose --method tools/list
+  --config client.json --server use-or-lose-mcp --method tools/list
 
 npx -y @modelcontextprotocol/inspector@2.12.0 --cli \
-  --config client.json --server use-or-lose --method tools/call \
+  --config client.json --server use-or-lose-mcp --method tools/call \
   --tool-name use_or_lose_balance --tool-args-json '{"year":2026}'
 ```
 
@@ -414,11 +414,11 @@ Use or Lose remains the same standard stdio server used by other clients.
 
 ## Synchronization, limits, and operations
 
-Every CLI leaf command holds an OS-backed `.use-or-lose.lock` in its canonical
-data directory for the entire command invocation. Startup migrations also
-acquire that lock. The MCP parent does not acquire a competing lock, avoiding
-parent/child deadlocks. Existing GUI ledger writes use CLI subprocesses and
-therefore participate. GUI preference files are separate from ledger writes.
+CLI writes hold an OS-backed lock on `.useorlose.lock` in the data directory.
+CLI reads share that lock if the lock file already exists. The MCP parent does
+not acquire a competing lock, avoiding parent/child deadlocks. GUI ledger writes
+use CLI subprocesses and participate in the same locking. GUI preference files
+are separate from ledger writes.
 
 The pinned `portalocker==3.2.0` dependency provides Windows and POSIX locking.
 Process exit, crash, timeout termination, or cancellation releases ownership.
