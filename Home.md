@@ -14,6 +14,10 @@ Reference pages in the operator track:
 - [CLI command reference](Operator-Manual-CLI-Command-Reference) — every command and option, at man-page detail.
 - [Software Administrator Manual](Admin-Manual-Installation) — installation internals, file locations, the datastore and backup JSON schemas, MCP policy administration, build and release.
 
+## About this project
+
+Use or Lose started as a personal project: the author wanted an AI to manage his leave for him, so he wrote a command-line application to do the leave math — because AIs aren't that good at math — and let the AI interact with the CLI to keep up with his leave. A few friends found it useful, so he kept developing it. At its heart it remains a personal project, shared in the hope that it may be useful to others — and because developing it has been enjoyable.
+
 Quick links: [the repository](https://github.com/joshua-guthrie/use-or-lose) · [releases](https://github.com/joshua-guthrie/use-or-lose/releases) · [official project website](https://www.westmouthbay.com/UseOrLose-application/)
 
 > **Note:** Use or Lose records what you enter about your own leave. It does not verify your agency's schedule, entitlement, or balances. Confirm those with your agency; use this ledger to track and check them.

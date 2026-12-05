@@ -812,7 +812,19 @@ Use the [Chapter 5 table](#5-close-a-year-and-maintain-balances): `DESTINATION_E
 
 ### Nothing helps — get help
 
-For an app problem, report to the project support route (the official project website) with: the **version** (`use-or-lose --version`), your **operating system**, the **exact commands and error wording**, and **sample or redacted data** — never your real pay statements, personal comments, identifying screenshots, or full backups. Describe what you expected and what you saw. For schedule, entitlement, or payroll questions, contact your agency.
+If you worked through the checks above and are still stuck, there is a good chance you found a **bug**. Report it on the project's issue tracker so it can be fixed:
+
+1. Open the **Issues** page: [github.com/joshua-guthrie/use-or-lose/issues](https://github.com/joshua-guthrie/use-or-lose/issues).
+2. Click **New issue** and give it a short title that names the symptom (for example "balance exits with code 2 on Windows 11").
+3. In the description, include:
+   - the **version** (`use-or-lose --version`) and your **operating system** (Windows or Linux, and its version);
+   - the **exact commands** you ran and the **exact error wording** — copy and paste them, do not retype from memory;
+   - the **steps** that led to the problem, in order;
+   - **what you expected** and **what you saw**;
+   - **sample or redacted data** that reproduces the problem — never your real pay statements, personal comments, identifying screenshots, or full backups.
+4. Submit, and answer any follow-up questions.
+
+If you are not sure whether something is a bug, report it anyway — a report with those details is far more likely to be fixed quickly. For schedule, entitlement, or payroll questions, contact your agency — those are not app issues.
 
 ## 10. Command reference
 
