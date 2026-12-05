@@ -2,14 +2,14 @@
 
 ## Installation
 
-Rolling installers contain the complete PyInstaller application bundles,
+Desktop installers contain the complete PyInstaller application bundles,
 including their Python runtime. End users do not need Python, Git, compilers, or
 the source repository.
 
 ### Windows installation
 
 Download the current stable release,
-[UseOrLose-Setup-1.1.0-Windows-x64.exe](https://github.com/joshua-guthrie/use-or-lose/releases/download/v1.1.1/UseOrLose-Setup-1.1.1-Windows-x64.exe),
+[UseOrLose-Setup-1.1.1-Windows-x64.exe](https://github.com/joshua-guthrie/use-or-lose/releases/download/v1.1.1/UseOrLose-Setup-1.1.1-Windows-x64.exe),
 and run the installation wizard. It installs Use or Lose in
 `C:\Program Files\UseOrLose`, registers it in Windows Installed Apps, creates a
 Use or Lose Start menu folder, and offers an optional desktop shortcut.
@@ -63,7 +63,7 @@ bootstrap shows download progress for the large archive; unattended and
 redirected runs stay quiet. Use `--help` to see custom `--install-root` and
 `--bin-dir` options.
 
-The bootstrap, archive, and checksum are also committed under `installers/`
-after every successful `master` build. The existing website-facing URLs above
-remain unchanged; committed-file URLs are listed in
-[`installers/README.md`](installers/README.md).
+Desktop installers are built and published on demand. The Linux archive and
+its SHA-256 checksum are attached to the tagged GitHub release. The repository
+hosts the bootstrap script and the build pointer. See the
+[installer documentation](https://github.com/joshua-guthrie/use-or-lose/blob/master/installers/README.md).
