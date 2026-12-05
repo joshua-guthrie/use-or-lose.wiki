@@ -41,3 +41,8 @@ must now configure it explicitly. MCP policy is not an OS sandbox.
 See **[MCP setup and integration](docs/MCP.md)** for complete Windows/Linux
 configuration examples, standard SDK and Inspector clients, permissions,
 concurrent access, troubleshooting, and developer integration.
+
+For the supported **user** setup walkthrough, the plain-language access choices,
+the launch reference, the tool catalog, and the operator tasks, link users to
+the **[MCP Operator Manual](Operator-Manual-MCP)** — it is the operator-facing
+counterpart of this administrator page.
