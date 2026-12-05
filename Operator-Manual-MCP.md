@@ -223,17 +223,17 @@ use-or-lose-mcp [--help] [--version] [--inventory] [--config PATH]
 
 ### The tool catalog
 
-Discovery is generated from the real CLI registry at startup: **one stable tool per executable command path** (33 tools / 306 parameters in 1.1.1), plus `use_or_lose_version`. Tool names normalize the path — `starting-balance set` becomes `use_or_lose_starting_balance_set`; the 32 CLI paths include the compatibility alias `use-or-loose`. Inputs use the CLI parameter names (`year`, `as_of`, `data_dir`, ...); requiredness, defaults, ranges, choices, and flags come from CLI metadata. To select a specific registered alias, pass `_cli_aliases` — for example `{"show_transaction_ids": true, "_cli_aliases": {"show_transaction_ids": "--ShowTransactionIDs"}}`. For negative aliases such as `--no-authoritative`, set the logical boolean to false. Duplicate parameter names across scopes are qualified (`root__help` versus `add__help`).
+Discovery is generated from the real CLI registry at startup: **one stable tool per executable command path** — 33 tools in 1.1.1, including `use_or_lose_version` and the `use-or-loose` alias (about 300 parameters; the release's `--inventory` is the exact source). Tool names normalize the path — `starting-balance set` becomes `use_or_lose_starting_balance_set`. Inputs use the CLI parameter names (`year`, `as_of`, `data_dir`, ...); requiredness, defaults, ranges, choices, and flags come from CLI metadata. To select a specific registered alias, pass `_cli_aliases` — for example `{"show_transaction_ids": true, "_cli_aliases": {"show_transaction_ids": "--ShowTransactionIDs"}}`. For negative aliases such as `--no-authoritative`, set the logical boolean to false. Duplicate parameter names across scopes are qualified (`root__help` versus `add__help`).
 
 | Task | Tools (exact names) |
 | --- | --- |
-| Read balances | `use_or_lose_balance`, `use_or_lose_pay_period`, `use_or_lose_pay_periods`, `use_or_lose_month`, `use_or_lose_activity`, `use_or_lose_compare_leave_balances`, `use_or_lose_use_or_lose` |
-| Lists and lookup | `use_or_lose_list`, `use_or_lose_years`, `use_or_lose_types`, `use_or_lose_expirations`, `use_or_lose_carryover_status` |
+| Read balances | `use_or_lose_balance`, `use_or_lose_pay_period`, `use_or_lose_pay_periods`, `use_or_lose_month`, `use_or_lose_activity`, `use_or_lose_compare_leave_balances`, `use_or_lose_use_or_lose` (alias `use_or_lose_use_or_loose`) |
+| Lists and lookup | `use_or_lose_list`, `use_or_lose_years`, `use_or_lose_types`, `use_or_lose_expirations` |
 | Record and correct | `use_or_lose_add`, `use_or_lose_set_day`, `use_or_lose_reconcile`, `use_or_lose_correct`, `use_or_lose_void` |
 | Year setup and maintenance | `use_or_lose_init`, `use_or_lose_rollover`, `use_or_lose_carryover_reconcile`, `use_or_lose_starting_balance_set`, `use_or_lose_accrual_change`, `use_or_lose_force_balance`, `use_or_lose_expiration_extend` |
 | Data and files | `use_or_lose_export_data`, `use_or_lose_import_data`, `use_or_lose_import_wms_http`, `use_or_lose_validate`, `use_or_lose_snapshot` |
 | Holidays and updates | `use_or_lose_holidays` (with an `action` field: `list`, `generate`, `import-ics`), `use_or_lose_check_for_updates` |
-| Version | `use_or_lose_version` |
+| Version and help | `use_or_lose_version`, `use_or_lose_help` |
 
 Each tool's accounting behavior is the matching CLI command's — link every tool to its [command reference](Operator-Manual-CLI-Command-Reference) entry for the semantics; controls and parameters specific to the tool call (the JSON Schema input, `_cli_aliases`) are MCP-level.
 

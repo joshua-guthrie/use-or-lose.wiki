@@ -73,7 +73,7 @@ You should see the version on its own line:
 useorlose 1.1.1
 ```
 
-Then look at the entry point you will use all manual long:
+Then look at the entry point you will use throughout this manual:
 
 ```powershell
 use-or-lose --help
@@ -683,12 +683,12 @@ The fixes it can make are the safe, diagnosed repairs (for example removing lega
 The ledger keeps a federal holiday cache per year, created with `init`. Manage it explicitly:
 
 ```powershell
-use-or-lose holidays generate --year 2026 --data-dir "C:\Users\alex\Use or Lose Practice"
-use-or-lose holidays list --year 2026 --data-dir "C:\Users\alex\Use or Lose Practice"
-use-or-lose holidays import-ics --year 2026 --file "C:\Users\alex\Downloads\opm-holidays.ics" --data-dir "C:\Users\alex\Use or Lose Practice"
+use-or-lose holidays --action generate --year 2026 --data-dir "C:\Users\alex\Use or Lose Practice"
+use-or-lose holidays --action list --year 2026 --data-dir "C:\Users\alex\Use or Lose Practice"
+use-or-lose holidays --action import-ics --year 2026 --file "C:\Users\alex\Downloads\opm-holidays.ics" --data-dir "C:\Users\alex\Use or Lose Practice"
 ```
 
-`generate` uses the built-in holiday rules (or the OPM ICS source with `--source opm_ics`); `import-ics` loads a calendar file you provide, such as the OPM holiday `.ics`.
+`--action generate` builds the cache from the bundled federal holiday rules; `--action import-ics` loads a calendar file you provide, such as the OPM holiday `.ics`.
 
 ### Import an FRC-E WMS HTTP Leave Report (optional)
 

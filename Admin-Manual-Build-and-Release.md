@@ -20,15 +20,15 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
-See [Development](docs/DEVELOPMENT.md) for the standard quality, test, and
-package commands, and [Architecture](docs/ARCHITECTURE.md) for a map of the
+See [Development](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/DEVELOPMENT.md) for the standard quality, test, and
+package commands, and [Architecture](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/ARCHITECTURE.md) for a map of the
 source tree and dependency boundaries.
-
 
 ## Developer packaging
 
 The commands below build from source for development and packaging.
-They are separate from the prebuilt end-user installers above.
+They are separate from the prebuilt end-user installers
+(see [Installation](Admin-Manual-Installation)).
 
 Use or Lose now uses two platform entry scripts only:
 

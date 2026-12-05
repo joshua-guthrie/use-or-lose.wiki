@@ -38,7 +38,7 @@ read-only computations without maintenance writes. Existing policy files without
 remain read-only; users who relied on the old policy-free read-only default
 must now configure it explicitly. MCP policy is not an OS sandbox.
 
-See **[MCP setup and integration](docs/MCP.md)** for complete Windows/Linux
+See **[MCP setup and integration](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/MCP.md)** for complete Windows/Linux
 configuration examples, standard SDK and Inspector clients, permissions,
 concurrent access, troubleshooting, and developer integration.
 

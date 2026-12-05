@@ -13,7 +13,7 @@ the packaging machinery and the Android project.
 | `installer/` | The Linux bootstrap (`installer/linux/install.sh`), the Windows installer script (`installer/windows/UseOrLose.nsi`) and `package.py` (artifact validation) |
 | `scripts/lib/common/` | The build engine, dependency inventory, runtime smoke tests, MCP smoke client |
 | `android/` | The Android Gradle project, the phone specification, implementation briefs, QA reports, fixtures and evidence |
-| `tests/` | The desktop behavioral suite — the compatibility gate (~1,075 tests) |
+| `tests/` | The desktop behavioral suite — the compatibility gate (~1,300 tests) |
 | `docs/` | Architecture, MCP and parental-leave references |
 | `.github/workflows/` | `ci.yml` (tests on Linux and Windows) and `distribution.yml` (on-demand desktop builds/releases) |
 

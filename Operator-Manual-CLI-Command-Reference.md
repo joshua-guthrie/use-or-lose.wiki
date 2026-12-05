@@ -30,10 +30,7 @@
 | [`export-data`](#export-data-portable-backup) | Portable JSON backup archive | [CLI manual — Chapter 7](Operator-Manual-CLI#7-maintain-back-up-and-move-data) |
 | [`force-balance`](#force-balance-auditable-balance-adjustment) | Auditable balance adjustment on a date | [CLI manual — Chapter 5](Operator-Manual-CLI#5-close-a-year-and-maintain-balances) |
 | [`help`](#help) | Full help with examples | [CLI manual — Chapter 1](Operator-Manual-CLI#1-install-launch-and-choose-a-ledger) |
-| [`holidays generate`](#holidays-manage-holiday-data) | Generate a year's holiday calendar | [CLI manual — Chapter 7](Operator-Manual-CLI#7-maintain-back-up-and-move-data) |
-| [`holidays fetch`](#holidays-manage-holiday-data) | Fetch OPM holidays to a file | same chapter |
-| [`holidays import-ics`](#holidays-manage-holiday-data) | Import holiday `.ics` file | same chapter |
-| [`holidays list`](#holidays-manage-holiday-data) | List cached holidays | same chapter |
+| [`holidays`](#holidays-manage-holiday-data) | Manage the federal holiday cache (`--action generate\|list\|import-ics`) | [CLI manual — Chapter 7](Operator-Manual-CLI#7-maintain-back-up-and-move-data) |
 | [`import-data`](#import-data-restore-or-import) | Restore/import archives and single-year backups | [CLI manual — Chapter 7](Operator-Manual-CLI#7-maintain-back-up-and-move-data) |
 | [`import-wms-http`](#import-wms-http-frc-e-wms-html-report) | FRC-E WMS HTTP Leave Report HTML | [CLI manual — Chapter 7](Operator-Manual-CLI#7-maintain-back-up-and-move-data) |
 | [`init`](#init-create-a-new-leave-year) | Create a manual year or explicit carryover | [CLI manual — Chapter 2](Operator-Manual-CLI#2-start-a-leave-year) |
@@ -787,58 +784,7 @@ Usage: use-or-lose carryover-reconcile [OPTIONS]
 │                                                         and exit.            │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 
-===== holidays generate =====
-Usage: use-or-lose holidays [OPTIONS]                                          
-                                                                                
- Manage federal holiday data: generate, list, import-ics.                       
-                                                                                
- - `generate`: generate using python-holidays and write cache.                  
- - `list`: print cached holidays.                                               
- - `import-ics`: import an OPM ICS file (file path required).                   
-                                                                                
-╭─ Options ────────────────────────────────────────────────────────────────────╮
-│ *  --action          <str>   Action: generate|list|import-ics [required]     │
-│ *  --year            <int>   Year for the holiday action. [required]         │
-│    --file            <str>   Path to ICS file for import-ics.                │
-│    --data-dir        <path>  Data directory override.                        │
-│    --help                    Show this message and exit.                     │
-╰──────────────────────────────────────────────────────────────────────────────╯
-
-===== holidays fetch =====
-Usage: use-or-lose holidays [OPTIONS]                                          
-                                                                                
- Manage federal holiday data: generate, list, import-ics.                       
-                                                                                
- - `generate`: generate using python-holidays and write cache.                  
- - `list`: print cached holidays.                                               
- - `import-ics`: import an OPM ICS file (file path required).                   
-                                                                                
-╭─ Options ────────────────────────────────────────────────────────────────────╮
-│ *  --action          <str>   Action: generate|list|import-ics [required]     │
-│ *  --year            <int>   Year for the holiday action. [required]         │
-│    --file            <str>   Path to ICS file for import-ics.                │
-│    --data-dir        <path>  Data directory override.                        │
-│    --help                    Show this message and exit.                     │
-╰──────────────────────────────────────────────────────────────────────────────╯
-
-===== holidays list =====
-Usage: use-or-lose holidays [OPTIONS]                                          
-                                                                                
- Manage federal holiday data: generate, list, import-ics.                       
-                                                                                
- - `generate`: generate using python-holidays and write cache.                  
- - `list`: print cached holidays.                                               
- - `import-ics`: import an OPM ICS file (file path required).                   
-                                                                                
-╭─ Options ────────────────────────────────────────────────────────────────────╮
-│ *  --action          <str>   Action: generate|list|import-ics [required]     │
-│ *  --year            <int>   Year for the holiday action. [required]         │
-│    --file            <str>   Path to ICS file for import-ics.                │
-│    --data-dir        <path>  Data directory override.                        │
-│    --help                    Show this message and exit.                     │
-╰──────────────────────────────────────────────────────────────────────────────╯
-
-===== holidays import-ics =====
+===== holidays =====
 Usage: use-or-lose holidays [OPTIONS]                                          
                                                                                 
  Manage federal holiday data: generate, list, import-ics.                       
@@ -876,7 +822,7 @@ use-or-lose init --year YEAR --leave-year-start YYYY-MM-DD|today [--manual]
   [--data-dir PATH]
 ```
 
-Defaults: `--annual-accrual` 6.0; every starting balance 0.0; `--holiday-source` `python_holidays`; the OPM holidays URL. `--manual` is the legacy default, kept as an explicit synonym. Manual mode never reads an older year. Values must be finite and nonnegative, and compatible with the configured time increment (normally 0.25 hours). If `config.json`, a leave-year file, or the holiday cache already exists, `init` preserves the existing file and creates any missing ones.
+Defaults: `--annual-accrual` 6.0; every starting balance 0.0; `--holiday-source` `python_holidays`; `--holiday-ics-url` the OPM federal holidays ICS (`https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/holidays.ics`). `--manual` is the legacy default, kept as an explicit synonym. Manual mode never reads an older year. Values must be finite and nonnegative, and compatible with the configured time increment (normally 0.25 hours). If `config.json`, a leave-year file, or the holiday cache already exists, `init` preserves the existing file and creates any missing ones.
 
 **Carryover syntax:**
 
@@ -1043,7 +989,7 @@ use-or-lose balance [--year YEAR] [--as-of YYYY-MM-DD|today|leave-year-end]
 use-or-lose use-or-lose [--year YEAR] [--json] [--data-dir PATH]
 ```
 
-Year-end annual carryover and use-or-lose for the year; `--year` omitted → inferred from today. **Alias:** `use-or-lose use-or-loose` runs the same report (compatibility spelling for the pre-rename name). `--json` emits the same projected balance payload used by `balance --use-or-lose`.
+Year-end annual carryover and use-or-lose for the year; `--year` omitted → inferred from today. **Alias:** `use-or-lose use-or-loose` runs the same report (compatibility spelling kept for older scripts). `--json` emits the same projected balance payload used by `balance --use-or-lose`.
 
 ### `pay-period` and `pay-periods`
 
@@ -1155,13 +1101,10 @@ Shows the supported leave categories and transaction directions (this command re
 ### `holidays` — manage holiday data
 
 ```
-use-or-lose holidays generate --year YEAR [--source python_holidays|opm_ics] [--data-dir PATH]
-use-or-lose holidays fetch --year YEAR --file path/to/opm.ics [--data-dir PATH]
-use-or-lose holidays list --year YEAR [--data-dir PATH]
-use-or-lose holidays import-ics --year YEAR --file path/to/opm.ics [--data-dir PATH]
+use-or-lose holidays --action generate|list|import-ics --year YEAR [--file path/to/opm.ics] [--data-dir PATH]
 ```
 
-Generate from the built-in rules or the OPM ICS source, fetch OPM's ICS to a file, list the cached holidays, or import an `.ics` file you provide.
+`--action generate` builds the year's federal holiday cache from the bundled holiday rules; `--action list` prints the cached holidays for the year; `--action import-ics` loads a calendar file you provide (the OPM holiday `.ics` is one source) and requires `--file`. `--year` is required for every action, and `--data-dir` is optional like every command.
 
 ### `help`
 
@@ -1187,9 +1130,10 @@ General rules:
 - JSON mode uses plain output rather than Rich formatting, so output can be parsed directly by tools such as `jq` or Python's `json` module.
 - Diagnostic errors are still written as human-readable messages unless otherwise noted.
 - A successful JSON command exits with code `0`.
-- Validation failures, ambiguous commands, missing files, and usage errors keep the same exit codes documented elsewhere in this README.
+- Validation failures, ambiguous commands, missing files, and usage errors keep the same exit codes documented elsewhere in this reference.
 - Commands that modify data still create backups and perform atomic writes exactly as they do in human-readable mode.
 - Field names are stable for automation. New fields may be added in later versions, so consumers should ignore unknown fields.
+- The JSON samples below are shortened for readability: real output may include additional categories, keys, or fields (for example `warnings` and `parental`), and extra transaction fields such as `expiration_extension_reason`.
 - Hour values are JSON numbers and represent decimal hours.
 - Date values are ISO `YYYY-MM-DD` strings. CLI date options also accept `today` as shorthand for the current local date. Timestamps are ISO date-time strings as produced by Python.
 - Category and direction values use the same names as the CLI: for example `annual`, `sick`, `credit`, `earned`, `used`, `worked`, `forced_increase`, `forced_decrease`, and `starting_balance`.
@@ -1229,7 +1173,7 @@ Commands without `--json`:
 - `export-data`
 - `import-wms-http`
 - `types`
-- `holidays` (all subcommands)
+- `holidays`
 - `help`
 
 ### Shared Objects
