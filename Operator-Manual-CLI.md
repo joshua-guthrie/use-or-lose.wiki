@@ -624,6 +624,8 @@ Detailed behavior, alternate schedules, overlaps and audit fields: the [PPL/FMLA
 
 Your ledger is a folder of JSON files. This chapter covers keeping a portable copy, restoring it, importing agency reports, and the checks.
 
+`export-data` and `import-data` accept the optional `--data-dir` like every other command. Leave it out and they use your default folder. Include it to back up from, or restore into, a specific folder — and repeat it on every command for that folder, because the argument applies to one command only.
+
 ### Export a backup
 
 ```powershell

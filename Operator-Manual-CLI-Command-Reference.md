@@ -1084,7 +1084,7 @@ Compares the balance for one category across every leave year in the folder; `--
 use-or-lose export-data --output useorlose_backup.json [--data-dir PATH]
 ```
 
-Exports config, every leave year, and the holiday cache to one portable JSON archive. Walkthrough: [CLI manual — Chapter 7](Operator-Manual-CLI#7-maintain-back-up-and-move-data).
+Exports config, every leave year, and the holiday cache to one portable JSON archive. `--data-dir` is optional; omitted, the export reads the default folder. Walkthrough: [CLI manual — Chapter 7](Operator-Manual-CLI#7-maintain-back-up-and-move-data).
 
 ### `import-data` — restore or import
 
@@ -1093,7 +1093,7 @@ use-or-lose import-data --input useorlose_backup.json [--merge | --overwrite] [-
 use-or-lose import-data --recover [--json] [--data-dir PATH]
 ```
 
-Imports a schema-v1 archive or a single leave-year backup. `--dry-run` previews with no writes; the JSON preview includes `status`, `preview_fingerprint`, `changes`, `affected_years`, `warnings` and `conflicts`. A ready preview exits 0; a conflict exits 2 and preserves both copies. `--merge` stops on conflicting accounting; `--overwrite` replaces only the files included in the backup. Pass `--expected-fingerprint` from a preview to apply only the reviewed inputs. `--recover` restores the previous complete datastore after an interrupted import. Exit 1 = missing backup; exit 3 = unreadable JSON.
+Imports a schema-v1 archive or a single leave-year backup. `--data-dir` is optional; omitted, the import targets the default folder. `--dry-run` previews with no writes; the JSON preview includes `status`, `preview_fingerprint`, `changes`, `affected_years`, `warnings` and `conflicts`. A ready preview exits 0; a conflict exits 2 and preserves both copies. `--merge` stops on conflicting accounting; `--overwrite` replaces only the files included in the backup. Pass `--expected-fingerprint` from a preview to apply only the reviewed inputs. `--recover` restores the previous complete datastore after an interrupted import. Exit 1 = missing backup; exit 3 = unreadable JSON.
 
 ### `import-wms-http` — FRC-E WMS HTML report
 
