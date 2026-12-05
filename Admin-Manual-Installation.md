@@ -4,6 +4,8 @@ Desktop installers contain the complete PyInstaller application bundles,
 including their Python runtime. End users do not need Python, Git, compilers, or
 the source repository.
 
+For the unpublished Android app, see [Install a local build on a phone](Admin-Manual-Android-Development#install-a-local-build-on-a-phone).
+
 ### Windows installation
 
 Download the current stable release,
