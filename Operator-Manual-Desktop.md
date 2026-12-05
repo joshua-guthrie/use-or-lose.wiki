@@ -48,9 +48,9 @@ The desktop apps use the same data directory as the CLI — one folder for every
 
 Preferences can point Calendar at a different backend executable or data directory (see [Chapter 8](#8-customize-and-troubleshoot)). **Before trusting results, confirm the app is using the intended ledger** — Calendar's **Preferences** shows the backend path and data directory, and the title of a restored or imported result always states which folder it came from.
 
-### Upgrading, and the older FedLeave folder
+### Upgrading
 
-Upgrading or uninstalling removes application files only — your data folder is untouched. If you previously used the program under its old name (FedLeave), its data lives in a different folder and **Use or Lose does not move it automatically**. When a FedLeave folder sits beside the default folder, the apps warn about it and leave it intact. Follow the same manual migration used by the CLI: [CLI Operator Manual — Upgrading from the older FedLeave program](Operator-Manual-CLI#upgrading-from-the-older-fedleave-program) (close FedLeave, copy the whole folder to the new name, verify, then delete the old copy). Administrator install details: [Admin manual — Installation](Admin-Manual-Installation).
+Upgrading or uninstalling removes application files only — your data folder is untouched. Keep a verified backup before a big change (see [Chapter 7](#7-export-a-report-and-protect-your-ledger)), and update to the newest release before reporting a problem. Administrator install details: [Admin manual — Installation](Admin-Manual-Installation).
 
 ## 2. First leave year and Calendar tour
 
@@ -283,7 +283,6 @@ When a support step mentions "the data directory" or "the backend": open **Prefe
 | Import conflict | The import preview names the conflicting year and entry | Cancel; resolve the conflict (correct the entry), then re-import |
 | Failed print or PDF export | The PDF folder from Preferences must exist and be writable | Check the folder, print again |
 | A change was rejected | The dialog shows the backend's reason | Fix that input and retry; nothing was written |
-| Old `fedleave` folder warning | FedLeave data found next to the default folder | Follow the manual migration ([CLI manual — Chapter 1](Operator-Manual-CLI#upgrading-from-the-older-fedleave-program)) |
 
 ### Get help
 

@@ -130,23 +130,6 @@ mkdir -p "/home/alex/Use or Lose Practice"
 
 Every example below that writes data uses `--data-dir "..."` pointing at the practice folder — on **every** command, because the argument applies to one command only. **Replace the path with your real folder only when you understand what the command changes.**
 
-### Upgrading from the older FedLeave program?
-
-The program was renamed from FedLeave to Use or Lose, and the default data folder moved. **Use or Lose does not move your old files automatically.** If the old `fedleave` data folder sits next to the new default folder, a default-store command prints a warning that begins:
-
-```
-Default-store adoption: ... → ...: Automatic cutover is blocked: ...
-```
-
-That warning means Use or Lose found the old folder, did not touch it, and did not write. **Do not ignore it and start entering data.** Close any still-running FedLeave program, then move your records yourself:
-
-1. **Close FedLeave completely** — finish any commands, close the GUIs, and stop background jobs that use either store. A still-running old program can write to or recreate the old folder later.
-2. **Copy the entire old folder** to the new name, without merging or overwriting anything. Linux: copy `~/.local/share/fedleave` to `~/.local/share/use-or-lose`. Windows: copy `%LOCALAPPDATA%\FedLeave` to `%LOCALAPPDATA%\use-or-lose`. If you used a custom data location, copy that folder's contents. If the destination already contains data, **stop and keep both folders**; do not merge.
-3. **Verify before opening.** Rename the original folder to an unused backup name, such as `fedleave-before-use-or-lose`, then open Use or Lose on the new copy and check that your leave years, entries, and balances for the same dates are all present.
-4. **Delete the renamed original only after verification succeeds.** If anything is missing or wrong, close the app and keep both copies.
-
-This does not apply to Android; see the [Android manual](Operator-Manual-Android). Administrator details: [Admin manual — Installation](Admin-Manual-Installation).
-
 ## 2. Start a leave year
 
 The ledger is empty until you create a leave year. You choose one of two starting points: **manual starting balances** (you type the numbers) or **carry over from the previous year** (the ending balances, caps and expiring lots become the new year's opening state).

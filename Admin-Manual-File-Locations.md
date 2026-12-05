@@ -8,10 +8,9 @@
 | Windows | Installed apps | `C:\Program Files\UseOrLose` |
 
 Linux upgrades keep earlier releases beneath `/opt/use-or-lose/releases/`, and
-the `current` link selects the active release. FedLeave was renamed to
-**Use or Lose**. If you upgrade from a Linux installation under `/opt/fedleave`,
-the installer places the new release under `/opt/use-or-lose` and updates the
-command links it manages. This upgrades the programs, not your user data.
+the `current` link selects the active release. Upgrading installs the new
+release under `/opt/use-or-lose` and updates the command links it manages.
+This upgrades the programs, not your user data.
 
 ## User data
 
@@ -19,13 +18,6 @@ command links it manages. This upgrades the programs, not your user data.
 | --- | --- |
 | Linux | `$XDG_DATA_HOME/use-or-lose`, otherwise `~/.local/share/use-or-lose` |
 | Windows | `%LOCALAPPDATA%\use-or-lose` |
-
-On the first CLI command or desktop GUI session that uses the default data
-directory, the new build looks for the old `fedleave` directory alongside
-`use-or-lose`. It moves the old data automatically only when the move can be
-done safely. If the move is blocked (as it currently is on Linux and Windows)
-or fails, Use or Lose warns you and leaves the old directory intact. It uses the
-new location only if it is safe to open.
 
 ### Files in the data directory
 
