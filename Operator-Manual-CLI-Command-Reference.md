@@ -8,7 +8,7 @@
 - **Dates** accept an ISO date such as `2026-03-10` or the keyword `today`. `balance` also accepts `leave-year-end` for `--as-of` and `--project-to`.
 - **Hours** are decimal: 30 minutes is `0.5`, fifteen minutes is `0.25`.
 - **Quoting:** on Linux, quote paths containing spaces with double quotes. On Windows PowerShell, use double quotes around the whole path: `--data-dir "C:\Users\alex\Use or Lose Practice"`. In Bash, backslash-escape `$` and `~` does not expand inside double quotes — prefer double quotes and literal paths.
-- **`--data-dir PATH`** appears on nearly every command: it selects the data directory. Omitted, the platform default is used — Linux `~/.local/share/use-or-lose` (or `$XDG_DATA_HOME/use-or-lose`), Windows `%LOCALAPPDATA%\use-or-lose`. With `--data-dir`, that folder is used instead, and the default-store adoption check is bypassed.
+- **`--data-dir PATH`** appears on nearly every command: it selects the data directory **for that command only**. Omitted, the platform default is used — Linux `~/.local/share/use-or-lose` (or `$XDG_DATA_HOME/use-or-lose`), Windows `%LOCALAPPDATA%\use-or-lose`. With `--data-dir`, that folder is used instead, and the default-store adoption check is bypassed. Repeat the argument on every command for a non-default folder, or data can end up in two places.
 - **Safety:** all modifying operations create timestamped backups of JSON files before writing and write changes atomically. Reads and previews never write.
 - **Exit codes:** `0` success · `1` general error · `2` syntax or usage error · `3` JSON validation error · `4` file read/write error · `8` rollover error · `9` holiday fetch/import/generation error.
 

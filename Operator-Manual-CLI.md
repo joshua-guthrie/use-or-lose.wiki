@@ -85,7 +85,7 @@ This prints a summary of every command with short examples. The complete referen
 
 ### Where your data lives
 
-Every command reads and writes one **data directory** (the ledger folder):
+Every command reads and writes one **data directory** (the ledger folder). You never have to choose this folder — commands use it automatically:
 
 | Platform | Default location |
 | --- | --- |
@@ -94,9 +94,11 @@ Every command reads and writes one **data directory** (the ledger folder):
 
 Inside are `config.json` (your settings), `leave_years/` (one file per leave year), `holiday_cache/`, and `backups/` (a timestamped copy of each file before every change). Details: [Admin manual — File locations](Admin-Manual-File-Locations).
 
-### Choose a ledger with `--data-dir`
+### Choose a ledger with `--data-dir` (optional)
 
-By default, a command uses the default folder above. To use a different folder — for practice, for a second copy, or to point at a moved ledger — add `--data-dir` followed by the folder path:
+For normal use, you do not choose a data directory. Leave `--data-dir` out, and every command works with the default folder from the table above — on Linux `~/.local/share/use-or-lose` (or `$XDG_DATA_HOME/use-or-lose` when that variable is set), on Windows `%LOCALAPPDATA%\use-or-lose` (usually `C:\Users\you\AppData\Local\use-or-lose`).
+
+Add `--data-dir` only when you do **not** want the default folder — for a practice folder, for a second copy, or to point at a ledger you moved to another location:
 
 ```powershell
 use-or-lose years --data-dir "C:\Users\alex\Use or Lose Practice"
@@ -105,6 +107,8 @@ use-or-lose years --data-dir "C:\Users\alex\Use or Lose Practice"
 ```bash
 use-or-lose years --data-dir "/home/alex/Use or Lose Practice"
 ```
+
+**The argument applies to one command only.** Every command that should use that folder must include the same `--data-dir`. A command without it uses the default folder instead, so your data can end up in two places — some in the custom folder, some in the default one. Repeat the argument on every command for that ledger.
 
 **Quote any path containing spaces** — the straight double quotes tell the shell it is one value. On Linux, quote any path with spaces or special characters. **Before a command that writes, check the folder it will use.** `years` is the read-only way to do that; it lists the leave years the selected folder contains:
 
@@ -124,7 +128,7 @@ New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\Use or Lose Practice" | O
 mkdir -p "/home/alex/Use or Lose Practice"
 ```
 
-Every example below that writes data uses `--data-dir "..."` pointing at the practice folder. **Replace the path with your real folder only when you understand what the command changes.**
+Every example below that writes data uses `--data-dir "..."` pointing at the practice folder — on **every** command, because the argument applies to one command only. **Replace the path with your real folder only when you understand what the command changes.**
 
 ### Upgrading from the older FedLeave program?
 
