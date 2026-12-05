@@ -1,0 +1,16 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="#ffffff", margin=0.16, pad=0.18, nodesep=0.38, ranksep=0.43, labelloc=t, label="Choose a report for your question", fontname="DejaVu Sans", fontsize=17, fontcolor="#14304a"];
+  node [shape=box, style="rounded,filled", color="#52738b", fillcolor="#f0f7fc", fontcolor="#132b40", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#48637a", fontcolor="#203e53", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  ask [label="What do you want to see?"];
+  when [label="Which dates?\nCalendar Heatmap"];
+  pattern [label="Is there a pattern?\nSeasonality"];
+  check [label="How much across the year?\nCumulative Usage"];
+  trace [label="Check category, date range and supporting entries"];
+  ask -> when;
+  ask -> pattern;
+  ask -> check;
+  when -> trace;
+  pattern -> trace;
+  check -> trace;
+}

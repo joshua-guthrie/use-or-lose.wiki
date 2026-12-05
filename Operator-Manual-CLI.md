@@ -47,6 +47,10 @@ alex@desktop:~$
 
 The prompt means the terminal is waiting for you. Type (or paste) one line, press **Enter** to run it, and wait for the prompt to return. **The prompt returning means the command finished** — when the prompt is visible again, it is safe to type the next command.
 
+![Diagram showing the terminal prompt, command, and result](media/cli-terminal.png)
+
+*A labeled terminal: the prompt, the command you type, and the result it returns.*
+
 ### Install
 
 **Windows.** Download the current stable installer, `UseOrLose-Setup-1.1.1-Windows-x64.exe`, from the [latest release](https://github.com/joshua-guthrie/use-or-lose/releases/latest), run the wizard, and accept the defaults. If Microsoft SmartScreen warns about an unrecognized publisher, that is expected (the installer is not code-signed). The programs install into `C:\Program Files\UseOrLose`.
@@ -80,6 +84,10 @@ use-or-lose --help
 ```
 
 This prints a summary of every command with short examples. The complete reference is [Chapter 10](#10-command-reference).
+
+![Light Linux terminal showing the version check, practice year creation, and the first entry](media/cli-linux-first-entry.png)
+
+*A light Linux terminal from the practice session: the version check, creating the practice year, and entering the first leave. Click the image to enlarge.*
 
 > **The command is not found.** If PowerShell says `use-or-lose : The term 'use-or-lose' is not recognized...` or Bash says `command not found`, the package is not on your PATH. Close and reopen the terminal (Windows installers update the PATH for new windows). On Linux, `/usr/local/bin` must be in your PATH. If it still fails, reinstall and reopen the terminal. A **safe retry** is simply running the same command again — `--version` and `--help` change nothing.
 
@@ -133,6 +141,10 @@ Every example below that writes data uses `--data-dir "..."` pointing at the pra
 ## 2. Start a leave year
 
 The ledger is empty until you create a leave year. You choose one of two starting points: **manual starting balances** (you type the numbers) or **carry over from the previous year** (the ending balances, caps and expiring lots become the new year's opening state).
+
+![Flowchart for opening a new CLI ledger or importing a saved archive](media/cli-first-use.png)
+
+*Choose a new year with known openings or restore a saved archive, then verify a dated balance.*
 
 ### Get your information ready
 
@@ -235,6 +247,10 @@ The year exists and its automatic accruals are posted. Now record what actually 
 ## 3. Record, find, and correct activity
 
 Everything that changes a balance is a **transaction**: using leave, earning hours, working overtime, or a recorded adjustment. Each transaction has a date, a leave category, a direction (earned, used, worked, adjusted), hours, a status, and a source.
+
+![Flowchart for choosing an entry correction or a whole-day group edit](media/edit-an-entry.png)
+
+*Identify what a write changes before you run it: one entry, or the whole day's values.*
 
 ### Look up the categories and directions first
 
@@ -427,6 +443,10 @@ Balances at end of pay period 5:
 
 After a pay period closes, check the ledger against the statement **before** you trust it.
 
+![Sample statement and ledger amounts before and after a correction](media/first-pay-period.png)
+
+*The practice statement and ledger agree after correcting the one differing entry.*
+
 1. Open the statement for the closed period and find the same leave category, the same closing date, and the earned/used hours.
 2. Run `pay-period` for a date inside that period and read the `totals` and `Balances at end of pay period N`.
 3. If they differ, check in order: **which folder** did the command use (the `--data-dir` you passed, or the default); the **opening balance** (`balance --as-of` the day before the year start); the period's **earned** rows (automatic accrual versus a manual earning); the period's **used** rows (`list` for that date range); and whether an entry is **duplicated, missing, misdated, or in the wrong category**.
@@ -482,6 +502,10 @@ UseOrLoseMonthReportGraphic --year 2026 --month 3 --data-dir "C:\Users\alex\Use 
 ## 5. Close a year and maintain balances
 
 At year-end (or whenever the successor year should exist) you **carry over**, then keep the books in line as things change.
+
+![Two timelines showing balance dates and expiration dates](media/date-and-expiration.png)
+
+*Balance dates and lot deadlines: use the inclusive last eligible use date when reading expiring leave.*
 
 ### Preview, then apply, a carryover
 
@@ -625,6 +649,10 @@ Detailed behavior, alternate schedules, overlaps and audit fields: the [PPL/FMLA
 Your ledger is a folder of JSON files. This chapter covers keeping a portable copy, restoring it, importing agency reports, and the checks.
 
 `export-data` and `import-data` accept the optional `--data-dir` like every other command. Leave it out and they use your default folder. Include it to back up from, or restore into, a specific folder — and repeat it on every command for that folder, because the argument applies to one command only.
+
+![Diagram of manual export and restore into a second folder](media/backup-and-restore.png)
+
+*Export a portable archive, restore or import it on the destination, and verify a known balance.*
 
 ### Export a backup
 

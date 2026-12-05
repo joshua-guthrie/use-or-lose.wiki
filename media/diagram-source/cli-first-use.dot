@@ -1,0 +1,17 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="#ffffff", margin=0.16, pad=0.18, nodesep=0.38, ranksep=0.43, labelloc=t, label="Get started in the CLI", fontname="DejaVu Sans", fontsize=17, fontcolor="#14304a"];
+  node [shape=box, style="rounded,filled", color="#52738b", fillcolor="#f0f7fc", fontcolor="#132b40", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#48637a", fontcolor="#203e53", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  inputs [label="Gather dates and hours"];
+  choose [label="New practice ledger\nor existing archive?"];
+  manual [label="Run init with opening amounts"];
+  restore [label="Import into a different folder"];
+  check [label="Read the dated balance"];
+  stop [label="Stop before applying a change"];
+  inputs -> choose;
+  choose -> manual [label="new"];
+  choose -> restore [label="archive"];
+  choose -> stop [label="unsure"];
+  manual -> check;
+  restore -> check;
+}

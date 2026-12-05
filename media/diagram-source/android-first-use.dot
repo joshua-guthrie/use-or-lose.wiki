@@ -1,0 +1,17 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="#ffffff", margin=0.16, pad=0.18, nodesep=0.38, ranksep=0.43, labelloc=t, label="Android candidate first-use flow", fontname="DejaVu Sans", fontsize=17, fontcolor="#14304a"];
+  node [shape=box, style="rounded,filled", color="#52738b", fillcolor="#f0f7fc", fontcolor="#132b40", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#48637a", fontcolor="#203e53", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  welcome [label="Welcome"];
+  setup [label="Set up leave year"];
+  restore [label="Restore backup"];
+  review [label="Review what will change"];
+  cancel [label="Go back without saving"];
+  calendar [label="Open Calendar and check the balance"];
+  welcome -> setup [label="new"];
+  welcome -> restore [label="existing archive"];
+  setup -> review;
+  restore -> review;
+  review -> calendar [label="confirmed"];
+  review -> cancel [label="cancel"];
+}

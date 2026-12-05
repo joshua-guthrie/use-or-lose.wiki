@@ -16,6 +16,10 @@
 - The **server** is the installed Use or Lose program `use-or-lose-mcp`. The client starts it locally, asks it to list its tools, and calls those tools. Each tool is one Use or Lose CLI command with typed inputs, so "ask for a balance" becomes a precise command run by the same accounting engine the CLI uses.
 - **stdio** is the local connection the client uses to start the program and talk to it. Nothing listens on the network; there is no background service. When the client closes the connection, the program exits.
 
+![Connection diagram for the client, local MCP server, CLI, and the selected ledger](media/mcp-connection.png)
+
+*The client starts the local server on your computer; what the client sends to an AI service is the client's own setting.*
+
 **Where information can travel:** the server runs on your computer and reads the selected data folder. The client receives the tool's results, and the client (or the AI service it uses) may send your questions and those results to its own provider. Whether that happens depends on the client, not on Use or Lose — [Chapter 3](#3-choose-access-and-protect-the-information-returned) shows how to check.
 
 ## 1. Decide what to connect
@@ -129,6 +133,10 @@ use-or-lose balance --year 2026 --as-of 2026-07-01 --data-dir "C:\Users\alex\Use
 ```
 
 The folder, the date, and the hours must match the client's answer. If they differ, the client is connected to a different folder than you think — re-check the policy's `data_dir` ([Chapter 7](#7-troubleshoot-update-and-disconnect)).
+
+![Read-only practice workflow with a denied write and disconnect](media/mcp-check-and-disconnect.png)
+
+*The read-only practice connection: a verified dated read, a denied write, and disconnecting.*
 
 ### Common first-use symptoms
 

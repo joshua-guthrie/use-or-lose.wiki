@@ -1,0 +1,17 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="#ffffff", margin=0.16, pad=0.18, nodesep=0.38, ranksep=0.43, labelloc=t, label="Verify a tool call and disconnect", fontname="DejaVu Sans", fontsize=17, fontcolor="#14304a"];
+  node [shape=box, style="rounded,filled", color="#52738b", fillcolor="#f0f7fc", fontcolor="#132b40", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#48637a", fontcolor="#203e53", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  start [label="Connect a practice ledger read-only"];
+  try [label="Ask for a dated balance"];
+  compare [label="Compare the result with Calendar or CLI"];
+  denied [label="A denied tool\nCheck the active policy"];
+  write [label="If an allowed write times out\nCheck the ledger before retrying"];
+  finish [label="Disable the connection\nConfirm tools are unavailable"];
+  start -> try;
+  try -> compare [label="returned"];
+  try -> denied [label="permission error"];
+  compare -> finish [label="finished"];
+  denied -> finish [label="stop or reconnect"];
+  write -> finish [label="after verifying"];
+}

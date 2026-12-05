@@ -56,6 +56,10 @@ Upgrading or uninstalling removes application files only — your data folder is
 
 Calendar is the month grid where you read and edit leave. At launch, if no leave year exists for the displayed month, Calendar offers **Start New Leave Year** (File > New Leave Year...).
 
+![Flowchart of new year setup and backup import](media/desktop-first-use.png)
+
+*Choose a new year or open a saved archive, review the input, and check a dated balance.*
+
 ### Start with manual balances
 
 1. Choose **File > New Leave Year...**. Select **Manual Starting Balances** with **No Previous Leave Year**.
@@ -80,7 +84,19 @@ One full Calendar window holds:
 - **The balance date** — you can read a balance as of a different date than the displayed month; the year and balance-date controls are separate from the month grid. A January date near the year boundary belongs to the *previous* leave year (2026 runs through 2027-01-09).
 - **Menus** — File (new/change leave year, refresh, print, preferences), View (navigation, marker toggles), Analysis (transactions, Analytics, charts), Tools (maintenance, data), Help.
 
+![Calendar showing January 2026 with the dated balance table](media/desktop-calendar-jan-2026.png)
+
+*The practice Calendar. The displayed month and the balance date serve different purposes. Click the image to enlarge.*
+
 **Marker legend:** Help > Leave Abbreviations shows the day-cell abbreviations (A = Annual Leave, S = Sick Leave, PPL, FMLA, OT = Overtime, Comp, Cr = Credit Hours, TC = Travel Comp, RA = Restored Annual, and so on). The same dialog lists every category with its abbreviation.
+
+![Choose balance date dialog with a date field](media/desktop-choose-balance-date.png)
+
+*Use the balance date to match the statement's closing date.*
+
+![Change leave year dialog with the practice year selected](media/desktop-change-leave-year.png)
+
+*Change the active leave year when a different stored year contains the records you need.*
 
 ### The first task: enter leave and read the balance
 
@@ -100,6 +116,14 @@ Chapter 3 walks through a first entry end to end. After entering, check the **ba
 2. In the day editor, for each leave category you want to change, choose **Use** or **Earn** and enter positive hours (newly added rows default to Use). Thirty minutes is `0.5`.
 3. Click the save control. Calendar asks the backend to set the day authoritatively, then **reloads the month from the backend** — what you see after saving is the ledger's answer, not the form's guess.
 
+![Edit Day dialog on an empty practice date](media/desktop-day-empty.png)
+
+*Inspect a date before entering your first hours.*
+
+![Edit Day dialog with a sample annual leave entry](media/desktop-day-entry.png)
+
+*The existing hours are shown before you save the day.*
+
 A day with several entries can be opened again: the editor shows each category's current value, and you can add another category (such as earning 2 credit hours the same day you used 5 annual hours).
 
 ### Review before you replace
@@ -116,6 +140,10 @@ The day editor is **authoritative**: saving replaces that day's values for the c
 ### Compare a pay period with your pay statement
 
 After a pay period closes:
+
+![Diagram comparing a fictional annual-leave statement with the ledger](media/first-pay-period.png)
+
+*Compare the same pay period and category. The example traces a one-hour difference to a single entry.*
 
 1. Open the month containing the period end, and read the **pay-period table** for that period: earned, used, and ending balance per leave category.
 2. Compare with the statement's numbers for the same category and closing date.
@@ -146,6 +174,10 @@ If your agency provides the FRC-E WMS HTTP Leave Report as an HTML file:
 2. Review the preview: opening hours per category, **cap reductions** (annual above 240 hours is reduced, credit above 24, sick carries in full), the retained expiring lots with their earning dates and deadlines, and any warnings.
 3. A changed selection invalidates the preview; preview again. Confirm to apply the reviewed plan.
 
+![Flowchart of manual and linked year setup and later review](media/leave-year-transition.png)
+
+*Choose an independent opening or review a carryover before applying it.*
+
 ### When the source year changes later
 
 If you correct something in an earlier year after its successor exists, the successor's stored opening can go stale. Calendar surfaces the recomputed result with a staleness notice. Review and explicitly refresh with **Tools > Reconcile Carryover...** — the dialog previews the whole affected chain (old versus new openings and lots) before you apply. Genuine entries in the successor are preserved. The CLI equivalents are `carryover-status` and `carryover-reconcile` ([CLI manual — Chapter 5](Operator-Manual-CLI#5-close-a-year-and-maintain-balances)).
@@ -156,9 +188,17 @@ If you correct something in an earlier year after its successor exists, the succ
 
 **Tools > Change Accrual...** — set the effective date and the new annual (or sick) accrual rate; from that date forward, automatic accrual rows use the new rate, and the change is recorded. Use it for a mid-year tier change (for example annual 4 → 6 after a service milestone).
 
+![Change Annual Accrual dialog with effective date and rate](media/desktop-change-accrual.png)
+
+*Select the date your annual accrual rate changes, then select the new rate.*
+
 ### Force Leave Balance
 
 **Tools > Force Leave Balance...** — set a date, the leave category, and the exact hours the statement says the balance should read, plus a comment. The app records an auditable increase or decrease so the balance equals that number on that date, and the adjustment stays in effect for later dates. **Before and after:** read the balance before forcing, then re-read it after — it should read exactly the forced value. Use this only after tracing a mismatch to entries (Chapter 3) fails; it hides rather than fixes the underlying difference, so document it in the comment.
+
+![Force Leave Balance form with date, category, total, and comment](media/desktop-force-balance.png)
+
+*Enter the balance you want to see on the chosen date. The app records the difference as an adjustment.*
 
 ### Expiring Leave Status
 
@@ -171,6 +211,10 @@ If you correct something in an earlier year after its successor exists, the succ
 ## 5. Track parental leave and FMLA
 
 The apps record employee-entered, agency-confirmed information. A displayed amount does **not** establish eligibility, approval, qualifying service, or an intermittent-use agreement — confirm those with your agency.
+
+![Timeline of PPL use and FMLA contributions across a year boundary](media/ppl-and-fmla.png)
+
+*Review the two quantities separately and check whether the history is complete.*
 
 ### Enter a PPL grant
 
@@ -199,6 +243,30 @@ Launch Analytics from **Analysis > Analytics...** in Calendar (it passes the sam
 | **Cumulative Usage** | The running total of effective used hours for the selected categories across the year |
 
 **Follow a displayed value to its entries:** double-click a table row to open the **supporting transactions** behind that number. Each report explains its leave categories, date range, and which entry statuses contribute to the total — future scheduled entries are included and labeled; denied, cancelled, and void rows are not. A no-data state is shown plainly rather than as an empty chart.
+
+![Decision chart of Analytics views and their uses](media/choose-a-report.png)
+
+*Use the view that answers your question and check the category, dates, and source entries.*
+
+![Analytics Summary tab for the fictional 2026 ledger](media/desktop-analytics-summary.png)
+
+*Start at Summary to review the selected year and its reported amounts. Click the image to enlarge.*
+
+![Seasonality analysis controls and table](media/desktop-analytics-seasonality.png)
+
+*Use the selector to choose how to group the leave entries. Click the image to enlarge.*
+
+![Calendar Heatmap tab for the fictional ledger](media/desktop-analytics-heatmap.png)
+
+*Read the heatmap legend and the selected date before interpreting a marked cell. Click the image to enlarge.*
+
+![Overtime, Comp, and Credit view with monthly activity](media/desktop-analytics-overtime-comp-credit.png)
+
+*Choose a view to see the relevant earning, using, or expiration activity. Click the image to enlarge.*
+
+![Cumulative Usage tab with category selector](media/desktop-analytics-cumulative.png)
+
+*Check the leave category and the selected year when comparing amounts. Click the image to enlarge.*
 
 ### Plan with the What-if Planner
 
@@ -231,6 +299,10 @@ Two different things, kept deliberately separate:
 
 Calendar prints the month as a landscape report: **File > Print Preview...**, **File > Print Month...**, or **File > Save Month as PDF...**. Reports suppress zero values. The chart companions offer their own **Save PNG**, **Save PDF**, and **Print**. The PDF export folder is set in **Preferences** (see Chapter 8).
 
+![January 2026 calendar report exported from the released report program](media/desktop-sample-month-report.png)
+
+*This report is a visual record of the practice month. Keep a separate JSON archive for restoring the ledger. Click the image to enlarge.*
+
 ### Export a backup
 
 **Tools > Export Use or Lose Data...** — choose a save location **outside** the data directory (a separate drive or cloud folder), with a recognizable file name. One JSON archive holds your config, every leave year, and the holiday cache. Save one **before** any major maintenance or device change.
@@ -242,6 +314,10 @@ Calendar prints the month as a landscape report: **File > Print Preview...**, **
 - **Merge** combines the archive with the current store and stops on conflicting accounting. The dialog previews what would be added, replaced, or preserved, and explains blocking conflicts before offering a separate **Replace** review.
 - **Replace** explicitly replaces only the files included in the backup.
 - A canceled or conflicted import writes nothing. Use or Lose keeps pre-replacement copies in the store's `backups/` folder.
+
+![Flowchart of backup handoff, import options, and verification](media/backup-and-restore.png)
+
+*Export a copy, review the destination's import, and check a known balance.*
 
 After any import, **verify**: the year range should match, and a known dated balance should read the same as before the move. The same operations exist in the CLI (`export-data`, `import-data` with `--dry-run` previews, `--merge`, `--overwrite`, and `--recover` after an interrupted import): [CLI manual — Chapter 7](Operator-Manual-CLI#7-maintain-back-up-and-move-data).
 
@@ -266,6 +342,10 @@ Desktop and CLI share one local folder — nothing to sync between them. A phone
 | **PDF export folder** | Where PDFs are saved |
 | **Software updates** | **Check for updates automatically** (startup and at most daily) vs. manual checks only via **Help > Check for Updates...** |
 | **Expiration reminders (pay periods)** | Thresholds for expiration notices |
+
+![Calendar Preferences with backend, data directory, and display options](media/desktop-preferences.png)
+
+*Confirm which folder Calendar reads before comparing its results with another program. Click the image to enlarge.*
 
 ### Find which folder and backend the app uses
 

@@ -1,0 +1,18 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="#ffffff", margin=0.16, pad=0.18, nodesep=0.38, ranksep=0.43, labelloc=t, label="Get started in Calendar", fontname="DejaVu Sans", fontsize=17, fontcolor="#14304a"];
+  node [shape=box, style="rounded,filled", color="#52738b", fillcolor="#f0f7fc", fontcolor="#132b40", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#48637a", fontcolor="#203e53", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  inputs [label="Gather dates and hours"];
+  choose [label="Open Calendar"];
+  new [label="File → New Leave Year"];
+  restore [label="Tools → Import Use or Lose Data"];
+  cancel [label="Cancel if any field is wrong"];
+  check [label="Check the year and dated balance"];
+  inputs -> choose;
+  choose -> new [label="new ledger"];
+  choose -> restore [label="archive"];
+  new -> check [label="review then create"];
+  restore -> check [label="review then import"];
+  new -> cancel [label="incorrect amount"];
+  restore -> cancel [label="wrong file"];
+}

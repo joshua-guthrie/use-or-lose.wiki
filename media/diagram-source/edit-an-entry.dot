@@ -1,0 +1,18 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="#ffffff", margin=0.16, pad=0.18, nodesep=0.38, ranksep=0.43, labelloc=t, label="Choose the correction you need", fontname="DejaVu Sans", fontsize=17, fontcolor="#14304a"];
+  node [shape=box, style="rounded,filled", color="#52738b", fillcolor="#f0f7fc", fontcolor="#132b40", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#48637a", fontcolor="#203e53", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  what [label="What needs changing?"];
+  one [label="One existing entry\nFind the date, category and record ID"];
+  day [label="One day’s supplied categories\nReview all entries affected"];
+  payroll [label="One entry from a pay statement\nCompare matching category and date"];
+  read [label="Review saved entry and dated balance"];
+  cancel [label="Cancel if the selection is wrong"];
+  what -> one [label="one entry"];
+  what -> day [label="day edit"];
+  what -> payroll [label="match records"];
+  one -> read [label="apply correction or deletion"];
+  day -> read [label="save after review"];
+  payroll -> read [label="apply supported correction"];
+  what -> cancel [label="uncertain"];
+}

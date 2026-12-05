@@ -1,0 +1,15 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="#ffffff", margin=0.16, pad=0.18, nodesep=0.38, ranksep=0.43, labelloc=t, label="Choose the date the number should describe", fontname="DejaVu Sans", fontsize=17, fontcolor="#14304a"];
+  node [shape=box, style="rounded,filled", color="#52738b", fillcolor="#f0f7fc", fontcolor="#132b40", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#48637a", fontcolor="#203e53", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  current [label="Today\nRead through the current date"];
+  end [label="Pay period ends\nCompare through this date"];
+  payday [label="Payday\nPayment date"];
+  close [label="Leave year ends\nCheck forecasts and caps"];
+  lot [label="Dated lot\nLast eligible use"];
+  after [label="Following cutoff\nFirst ineligible date"];
+  current -> end [label="balance cutoff"];
+  end -> payday [label="separate date"];
+  payday -> close [label="later period"];
+  lot -> after [label="read the two dates"];
+}

@@ -1,0 +1,17 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="#ffffff", margin=0.16, pad=0.18, nodesep=0.38, ranksep=0.43, labelloc=t, label="Compare a sample pay statement and ledger", fontname="DejaVu Sans", fontsize=17, fontcolor="#14304a"];
+  node [shape=box, style="rounded,filled", color="#52738b", fillcolor="#f0f7fc", fontcolor="#132b40", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+  edge [color="#48637a", fontcolor="#203e53", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  dates [label="Annual leave through January 24, 2026\nSame leave type and cutoff"];
+  statement [label="Fictional pay statement\n40 opening + 6 earned − 2 used = 44 h"];
+  ledger [label="Practice ledger before correction\n40 opening + 6 earned − 3 used = 43 h"];
+  find [label="Find the January 15 entry"];
+  fix [label="Correct 3 hours to 2 hours"];
+  verify [label="Check January 24 again\nAnnual leave: 44 h"];
+  dates -> statement;
+  dates -> ledger;
+  statement -> find [label="compare"];
+  ledger -> find [label="compare"];
+  find -> fix;
+  fix -> verify;
+}
