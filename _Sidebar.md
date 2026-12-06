@@ -17,3 +17,6 @@
 * [Architecture](Admin-Manual-Architecture)
 * [Build and release](Admin-Manual-Build-and-Release)
 * [Android development](Admin-Manual-Android-Development)
+
+**Contributing**
+* [How to contribute](Contributing)
