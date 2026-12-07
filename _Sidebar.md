@@ -15,6 +15,7 @@
 * [MCP administration](Admin-Manual-MCP-Administration)
 * [Project organization](Admin-Manual-Project-Organization)
 * [Architecture](Admin-Manual-Architecture)
+* [Class reference](Admin-Manual-Class-Reference)
 * [Build and release](Admin-Manual-Build-and-Release)
 * [Android development](Admin-Manual-Android-Development)
 

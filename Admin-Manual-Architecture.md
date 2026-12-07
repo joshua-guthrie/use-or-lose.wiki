@@ -32,3 +32,7 @@ flowchart LR
 Compatibility policy: the CLI's commands, arguments, output and error contracts
 are the frozen baseline; the desktop test suite is the gate that proves no
 behavior change.
+
+The core's own classes — the models, the accounting engine, the storage
+helpers, and the MCP server's public types — are documented class by class in
+the [Class reference](Admin-Manual-Class-Reference).

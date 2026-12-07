@@ -67,3 +67,8 @@ Desktop installers are built and published on demand. The Linux archive and
 its SHA-256 checksum are attached to the tagged GitHub release. The repository
 hosts the bootstrap script and the build pointer. See the
 [installer documentation](https://github.com/joshua-guthrie/use-or-lose/blob/master/installers/README.md).
+
+### Related administrator pages
+
+- [Architecture](Admin-Manual-Architecture) — how the installed apps share the accounting engine.
+- [Class reference](Admin-Manual-Class-Reference) — the accounting core's classes, documented individually.

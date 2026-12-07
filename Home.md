@@ -12,7 +12,7 @@ Documentation for the Use or Lose federal-leave ledger: a personal, offline reco
 Reference pages in the operator track:
 
 - [CLI command reference](Operator-Manual-CLI-Command-Reference) — every command and option, at man-page detail.
-- [Software Administrator Manual](Admin-Manual-Installation) — installation internals, file locations, the datastore and backup JSON schemas, MCP policy administration, build and release.
+- [Software Administrator Manual](Admin-Manual-Installation) — installation internals, file locations, the datastore and backup JSON schemas, MCP policy administration, the [class reference](Admin-Manual-Class-Reference), build and release.
 
 ## About this project
 

@@ -27,4 +27,6 @@ the packaging machinery and the Android project.
   are request/response adapters only.
 - Behavior changes are gated by the unmodified desktop test suite.
 
-See the [Architecture](Admin-Manual-Architecture) page for the data flow.
+See the [Architecture](Admin-Manual-Architecture) page for the data flow. The
+classes that make up the accounting core are documented individually in the
+[Class reference](Admin-Manual-Class-Reference).
