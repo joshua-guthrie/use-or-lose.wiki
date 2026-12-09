@@ -107,3 +107,13 @@ On Windows these launchers are in the packaged output and keep the same names wi
 - `UseOrLoseMonthReportGraphic`
 
 Important: command names are case-sensitive on Linux. For example, `use-or-lose` and `UseOrLoseCalendar` are different commands.
+
+## Continuous integration
+
+Use or Lose runs automated checks on every change before it can be merged. The checks run in GitHub Actions — a GitHub service that executes the test and build jobs defined in the repository — and the job definitions live in the [`.github/workflows`](https://github.com/joshua-guthrie/use-or-lose/tree/master/.github/workflows) folder.
+
+- **Every push.** When anyone uploads a change to `master` or to an `issue/*` branch, GitHub runs the desktop checks (formatting, linting, typing, and package build, plus the test suites on Ubuntu Linux and Windows) and the Android build checks (build, unit tests, and lint).
+- **Pull requests.** When someone opens a pull request — a request to merge a branch into `master` — that also touches Android code, GitHub additionally runs the Android instrumented (on-device) test suite on a GitHub-hosted emulator. This run is software-emulated and therefore slow, and it is deliberately **not** a required check, so it can never block a merge. The release-gate device acceptance still runs on the owner's phone. The workflow file is named `android-connected.yml`.
+- **Merge and release rules.** A change merges only after the owner's approving review and after the required *status checks* all pass. Status checks are the individual test and build results GitHub lists on a pull request; every required one must be green. Releases are started by the owner only — never automatically on a push.
+
+The contributor workflow — issue, branch, pull request, and review — lives on the [How to contribute](Contributing) page.
