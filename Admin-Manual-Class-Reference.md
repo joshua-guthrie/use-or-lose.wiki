@@ -141,7 +141,88 @@ server, and the Android app all execute. It covers five domains:
 
 ---
 
+## Class diagrams
+
+Each domain below opens with a UML class diagram showing how the classes in
+that domain relate to one another. Read a diagram for **structure** — which
+class inherits from which, and which class holds or references another as a
+field — then read the per-class tables that follow for every attribute and
+method. The diagrams do not repeat those tables.
+
+The arrow shapes mean the same thing on every diagram:
+
+- `A <|-- B` — **B inherits from A** (the triangle points at the base class).
+- `A *-- B` — **A holds B as a field** (the filled diamond sits on the holder).
+- `A --> B` — **A references B** (for example, a list or tuple field).
+- `A ..> B` — **A raises or uses B** (a dashed dependency).
+
+Boxes marked `<<external>>` are standard-library or third-party base classes
+(`object`, `ValueError`, `dict`, `OSError`, `RuntimeError`, or `typer`'s
+`TyperCommand`). They are shown only so inheritance stays explicit, and they
+are not documented here.
+
+The canonical Mermaid sources live in the source repository under `docs/uml/`
+— one `.mmd` file per diagram, plus a `README.md`. Each diagram below is an
+inline copy of its source file, because GitHub wiki pages cannot pull files in
+from the source repository. When a class or relationship changes, edit the
+`docs/uml/` copy first, then update the matching block on this page.
+
+| Diagram source | Classes covered |
+| --- | --- |
+| [`docs/uml/pure-models.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/pure-models.mmd) | Pure models and effects |
+| [`docs/uml/configuration.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/configuration.mmd) | Configuration |
+| [`docs/uml/accounting-settings.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/accounting-settings.mmd) | Accounting settings, carryover and cross-year, parental leave |
+| [`docs/uml/planning.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/planning.mmd) | Planning (what-if) |
+| [`docs/uml/history-comparison.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/history-comparison.mmd) | History and comparison |
+| [`docs/uml/storage-editing.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/storage-editing.mmd) | Storage and locking, import and WMS, read API |
+| [`docs/uml/adapters-mcp.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/adapters-mcp.mmd) | Charting and the MCP server |
+
+---
+
 ## Pure models and effects
+
+### Diagram
+
+The four pure-model value objects and their base classes. `Transaction` is the
+validated, persistable event; `BalanceEffect` is the signed effect a
+transaction has on a balance.
+
+```mermaid
+%% Use or Lose — UML class diagram: Pure models and effects
+%% Covers pure_models.FieldValidationError, pure_models.PureModel,
+%% transaction_model.Transaction, transaction_effects.BalanceEffect.
+%% Source of truth: docs/uml/pure-models.mmd (rendered inline in
+%% Admin-Manual-Class-Reference.md on the wiki).
+classDiagram
+    direction TB
+
+    class PureModel {
+        <<base class>>
+    }
+    class Transaction {
+        <<frozen via init=False>>
+    }
+    class FieldValidationError {
+        <<exception>>
+    }
+    class BalanceEffect {
+        <<enumeration>>
+    }
+
+    class object {
+        <<external stdlib>>
+    }
+    class ValueError {
+        <<external stdlib>>
+    }
+
+    object <|-- PureModel
+    PureModel <|-- Transaction
+    ValueError <|-- FieldValidationError
+    Transaction ..> FieldValidationError : "raises on invalid field"
+```
+
+Source: [`docs/uml/pure-models.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/pure-models.mmd).
 
 ### FieldValidationError
 
@@ -262,6 +343,68 @@ The persisted `config.json` file is described by the models in this section.
 `UserConfig`, `DefaultsConfig`, and `HolidaysConfig` are nested inside `Config`;
 the per-category rule models in `config.py` are the Python shapes for the
 `rules` table whose canonical defaults live in `rule_defaults.DEFAULT_RULES`.
+
+### Diagram
+
+`Config` holds the three nested config models and maps each leave category to
+one of the eight `*Rules` policy models. All of them, and `LeaveYear`, derive
+from `PureModel`. `CategoryPolicy` (a plain frozen dataclass) is the resolved
+carryover mode and cap for one category.
+
+```mermaid
+%% Use or Lose — UML class diagram: Configuration
+%% Covers config_models.UserConfig, DefaultsConfig, HolidaysConfig, Config;
+%% config.AnnualRules, SickRules, CompRules, TravelCompRules, CreditRules,
+%% TimeOffAwardRules, RestoredAnnualRules, ReligiousCompRules, LeaveYear;
+%% categories.CategoryPolicy.
+%% Source of truth: docs/uml/configuration.mmd (rendered inline in
+%% Admin-Manual-Class-Reference.md on the wiki).
+classDiagram
+    direction TB
+
+    class PureModel {
+        <<base class>>
+    }
+    class Config
+    class UserConfig
+    class DefaultsConfig
+    class HolidaysConfig
+    class AnnualRules
+    class SickRules
+    class CompRules
+    class TravelCompRules
+    class CreditRules
+    class TimeOffAwardRules
+    class RestoredAnnualRules
+    class ReligiousCompRules
+    class LeaveYear
+    class CategoryPolicy {
+        <<frozen dataclass>>
+    }
+
+    PureModel <|-- Config
+    PureModel <|-- UserConfig
+    PureModel <|-- DefaultsConfig
+    PureModel <|-- HolidaysConfig
+    PureModel <|-- AnnualRules
+    PureModel <|-- SickRules
+    PureModel <|-- CompRules
+    PureModel <|-- TravelCompRules
+    PureModel <|-- CreditRules
+    PureModel <|-- TimeOffAwardRules
+    PureModel <|-- RestoredAnnualRules
+    PureModel <|-- ReligiousCompRules
+    PureModel <|-- LeaveYear
+
+    Config *-- UserConfig : "user"
+    Config *-- DefaultsConfig : "defaults"
+    Config *-- HolidaysConfig : "holidays"
+
+    note for Config "rules maps each category to one of the eight *Rules models"
+    note for CategoryPolicy "CATEGORY_POLICIES maps each category to its CategoryPolicy"
+```
+
+Source: [`docs/uml/configuration.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/configuration.mmd).
 
 ### UserConfig
 
@@ -528,6 +671,59 @@ The canonical registry `CATEGORY_POLICIES` maps each leave category to its
 
 ## Accounting settings
 
+### Diagram
+
+This one diagram covers the three related sections that follow —
+**Accounting settings**, **Carryover and cross-year**, and **Parental leave**.
+`SettingsPlan` and `ParentalWriteCheck` both collect `WriteIssue` failures, and
+`ParentalQuestion` is the one acknowledged-blocking subclass of `WriteIssue`.
+
+```mermaid
+%% Use or Lose — UML class diagram: Accounting settings, cross-year, and parental leave
+%% Covers accounting_settings.SettingsView, SettingsPlan;
+%% cross_year.AccountingError, Snapshot; parental.WriteIssue,
+%% ParentalQuestion, ParentalWriteCheck.
+%% Source of truth: docs/uml/accounting-settings.mmd (rendered inline in
+%% Admin-Manual-Class-Reference.md on the wiki).
+classDiagram
+    direction TB
+
+    class SettingsView {
+        <<frozen dataclass>>
+    }
+    class SettingsPlan {
+        <<frozen dataclass>>
+    }
+    class AccountingError {
+        <<exception>>
+    }
+    class Snapshot
+    class WriteIssue {
+        <<frozen dataclass>>
+    }
+    class ParentalQuestion
+    class ParentalWriteCheck {
+        <<frozen dataclass>>
+    }
+
+    class ValueError {
+        <<external stdlib>>
+    }
+    class dict {
+        <<external stdlib>>
+    }
+
+    ValueError <|-- AccountingError
+    dict <|-- Snapshot
+    WriteIssue <|-- ParentalQuestion
+
+    SettingsPlan --> WriteIssue : "errors"
+    ParentalWriteCheck --> WriteIssue : "hard_blocks"
+    ParentalWriteCheck --> ParentalQuestion : "questions"
+```
+
+Source: [`docs/uml/accounting-settings.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/accounting-settings.mmd).
+
 ### SettingsView
 
 `accounting_settings.SettingsView` — **Purpose:** a read-only projection of the
@@ -657,6 +853,75 @@ reviewing one raw ledger edit for parental-leave correctness.
 ---
 
 ## Planning (what-if)
+
+### Diagram
+
+The what-if value graph. `Scenario` holds the operations, and `ProjectionResult`
+assembles the comparisons, daily balances, capacity rows, events, lot effects,
+and warnings produced by running a scenario against a source year.
+
+```mermaid
+%% Use or Lose — UML class diagram: Planning (what-if)
+%% Covers planning.PlanningWarning, PlanningValidationError, ScenarioOperation,
+%% Scenario, CategoryProjection, CategoryComparison, DailyBalance, CapacityDay,
+%% ProjectionEvent, LotEffect, ProjectionResult.
+%% Source of truth: docs/uml/planning.mmd (rendered inline in
+%% Admin-Manual-Class-Reference.md on the wiki).
+classDiagram
+    direction TB
+
+    class PlanningWarning {
+        <<frozen dataclass>>
+    }
+    class PlanningValidationError {
+        <<exception>>
+    }
+    class ScenarioOperation {
+        <<frozen dataclass>>
+    }
+    class Scenario {
+        <<frozen dataclass>>
+    }
+    class CategoryProjection {
+        <<frozen dataclass>>
+    }
+    class CategoryComparison {
+        <<frozen dataclass>>
+    }
+    class DailyBalance {
+        <<frozen dataclass>>
+    }
+    class CapacityDay {
+        <<frozen dataclass>>
+    }
+    class ProjectionEvent {
+        <<frozen dataclass>>
+    }
+    class LotEffect {
+        <<frozen dataclass>>
+    }
+    class ProjectionResult {
+        <<frozen dataclass>>
+    }
+
+    class ValueError {
+        <<external stdlib>>
+    }
+
+    ValueError <|-- PlanningValidationError
+
+    Scenario *-- ScenarioOperation : "operations"
+    CategoryComparison *-- CategoryProjection : "baseline, scenario"
+    ProjectionResult *-- CategoryComparison : "categories"
+    ProjectionResult *-- DailyBalance : "daily"
+    ProjectionResult *-- CapacityDay : "capacity"
+    ProjectionResult *-- ProjectionEvent : "events"
+    ProjectionResult *-- LotEffect : "lots"
+    ProjectionResult *-- PlanningWarning : "warnings"
+    ProjectionResult --> ScenarioOperation : "operations"
+```
+
+Source: [`docs/uml/planning.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/planning.mmd).
 
 ### PlanningWarning
 
@@ -896,6 +1161,35 @@ projection.
 
 ## History and comparison
 
+### Diagram
+
+The schedule-derived exposure view (`HistoricalYear`) and the cumulative
+used-hours curve (`CumulativeUsage`, which holds its `CumulativeParameters`).
+
+```mermaid
+%% Use or Lose — UML class diagram: History and comparison
+%% Covers history.HistoricalYear, usage_comparison.CumulativeParameters,
+%% usage_comparison.CumulativeUsage.
+%% Source of truth: docs/uml/history-comparison.mmd (rendered inline in
+%% Admin-Manual-Class-Reference.md on the wiki).
+classDiagram
+    direction TB
+
+    class HistoricalYear {
+        <<frozen dataclass>>
+    }
+    class CumulativeParameters {
+        <<frozen dataclass>>
+    }
+    class CumulativeUsage {
+        <<frozen dataclass>>
+    }
+
+    CumulativeUsage *-- CumulativeParameters : "parameters"
+```
+
+Source: [`docs/uml/history-comparison.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/history-comparison.mmd).
+
 ### HistoricalYear
 
 `history.HistoricalYear` — **Purpose:** the prepared historical view of one leave
@@ -961,6 +1255,83 @@ used-hours curve for one leave year.
 ---
 
 ## Storage and locking
+
+### Diagram
+
+This diagram covers the three storage-related sections that follow —
+**Storage and locking**, **Import and WMS**, and **Read API**. It shows the
+guard and lock exceptions, the GUI startup selection boundary
+(`Selection` → `DefaultSession` → `SessionIdentity`), the import plan and WMS
+report shapes, and the read facade's error type.
+
+```mermaid
+%% Use or Lose — UML class diagram: Storage and editing
+%% Covers default_store.UnsafeStore, DefaultSession, Selection, SessionIdentity;
+%% storage_guard.RestrictedWriteError; locking.LockedCommand;
+%% importing.ImportPlan; wms_import.WmsImportError, WmsTransactionSpec,
+%% WmsImportReport; read_api.ReadApiError.
+%% Source of truth: docs/uml/storage-editing.mmd (rendered inline in
+%% Admin-Manual-Class-Reference.md on the wiki).
+classDiagram
+    direction TB
+
+    class UnsafeStore {
+        <<exception>>
+    }
+    class DefaultSession {
+        <<dataclass>>
+    }
+    class Selection {
+        <<frozen dataclass>>
+    }
+    class SessionIdentity {
+        <<frozen dataclass>>
+    }
+    class RestrictedWriteError {
+        <<exception>>
+    }
+    class LockedCommand
+    class ImportPlan {
+        <<dataclass>>
+    }
+    class WmsImportError {
+        <<exception>>
+    }
+    class WmsTransactionSpec {
+        <<frozen dataclass>>
+    }
+    class WmsImportReport {
+        <<frozen dataclass>>
+    }
+    class ReadApiError {
+        <<exception>>
+    }
+
+    class OSError {
+        <<external stdlib>>
+    }
+    class RuntimeError {
+        <<external stdlib>>
+    }
+    class ValueError {
+        <<external stdlib>>
+    }
+    class TyperCommand {
+        <<external typer>>
+    }
+
+    OSError <|-- UnsafeStore
+    RuntimeError <|-- RestrictedWriteError
+    ValueError <|-- WmsImportError
+    ValueError <|-- ReadApiError
+    TyperCommand <|-- LockedCommand
+
+    Selection --> DefaultSession : "session"
+    DefaultSession ..> SessionIdentity : "encodes stamp"
+    WmsImportReport *-- WmsTransactionSpec : "specs"
+```
+
+Source: [`docs/uml/storage-editing.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/storage-editing.mmd).
 
 ### UnsafeStore
 
@@ -1137,6 +1508,9 @@ normalized transaction specifications.
 
 ## Read API
 
+The diagram for this section is at the top of
+[Storage and locking](#storage-and-locking).
+
 ### ReadApiError
 
 `read_api.ReadApiError` — **Purpose:** a structured read failure with a
@@ -1164,6 +1538,65 @@ list.
 ---
 
 ## Charting
+
+### Diagram
+
+This diagram covers **Charting** and the **MCP server** sections that follow.
+The three chart specs and the coordinate scaler are plain value objects; the
+MCP side shows the catalog's `Parameter` and `Command` pair, the trusted
+`Policy` (a `PureModel`), and the `Executor` that authorizes and runs each call.
+
+```mermaid
+%% Use or Lose — UML class diagram: Adapters and MCP server
+%% Covers charting.LeaveChartSpec, ComparisonChartSpec, ChartDimensions;
+%% mcp.catalog.CatalogError, Parameter, Command; mcp.policy.PolicyError, Policy;
+%% mcp.execution.Executor.
+%% Source of truth: docs/uml/adapters-mcp.mmd (rendered inline in
+%% Admin-Manual-Class-Reference.md on the wiki).
+classDiagram
+    direction TB
+
+    class LeaveChartSpec {
+        <<frozen dataclass>>
+    }
+    class ComparisonChartSpec {
+        <<frozen dataclass>>
+    }
+    class ChartDimensions
+    class CatalogError {
+        <<exception>>
+    }
+    class Parameter {
+        <<dataclass>>
+    }
+    class Command {
+        <<dataclass>>
+    }
+    class PolicyError {
+        <<exception>>
+    }
+    class Policy {
+        <<frozen via init=False>>
+    }
+    class Executor
+
+    class PureModel {
+        <<base class>>
+    }
+    class ValueError {
+        <<external stdlib>>
+    }
+
+    PureModel <|-- Policy
+    ValueError <|-- CatalogError
+    ValueError <|-- PolicyError
+
+    Command *-- Parameter : "parameters"
+    Executor --> Policy : "policy"
+    Executor ..> Command : "resolves tool"
+```
+
+Source: [`docs/uml/adapters-mcp.mmd`](https://github.com/joshua-guthrie/use-or-lose/blob/master/docs/uml/adapters-mcp.mmd).
 
 ### LeaveChartSpec
 
@@ -1225,6 +1658,8 @@ system to an output resolution.
 ---
 
 ## MCP server
+
+The diagram for this section is at the top of [Charting](#charting).
 
 ### CatalogError
 
