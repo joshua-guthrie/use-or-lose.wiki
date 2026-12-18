@@ -14,7 +14,7 @@
 
 **First successful task (planned):** open the app, create or restore a leave year, enter leave for one day, and find the updated balance. That path is Chapters 1–3.
 
-**Where to get help:** the app's offline **Help** screens and the About screen (version and build). For project support, use the [official project website](https://www.westmouthbay.com/UseOrLose-application/). For schedule, entitlement, or payroll questions, ask **your agency** — the app records and checks what you enter; it does not decide eligibility.
+**Where to get help:** the app's offline **Help** screens and the About screen (version and build). For project support, use the [official project website](https://www.useorloseapp.com/). For schedule, entitlement, or payroll questions, ask **your agency** — the app records and checks what you enter; it does not decide eligibility.
 
 **Shared definitions** (leave year, pay period, balance date, leave category, accrual, carryover, expiration, planned vs. recorded activity, reconciliation) live in the [CLI Operator Manual's glossary](Operator-Manual-CLI#words-used-throughout-this-manual); the four manuals share them.
 
